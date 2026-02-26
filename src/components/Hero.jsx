@@ -1,0 +1,36 @@
+import logo from "../assets/logo.png";
+import arrowDown from "../assets/arrow_down.svg";
+
+export default function Hero() {
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    element?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <section className="min-h-screen flex items-center justify-center px-6 py-20 bg-background">
+      <div className="flex w-full max-w-5xl">
+        <div className="w-full md:w-1/2 flex flex-col items-end mt-8 gap-5">
+          {/* max-w-5xl w-full - pattern dla containerów w centrum strony, jeśli parent jest wiekszy niż1024px to element nie przekroczy tej szerokości, jeśli jest węższy to się dopasuje*/}
+          <img src={logo} alt="Logo" className="w-140 h-auto" />
+          <span className="inline-block brutal-border bg-primary text-primary-foreground px-4 py-2 font-fraunces text-lg font-bold  rounded-[25px]">
+            Frontend Developer
+          </span>
+          <p className="text-lg text-right max-w-[450px]">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </p>
+          <div>
+            <button onClick={() => scrollToSection("about")}>
+              <img
+                src={arrowDown}
+                alt="Arrow down"
+                className="h-16 w-auto mt-5"
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

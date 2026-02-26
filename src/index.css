@@ -1,5 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,100;1,9..144,100..900,100&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
-html {
-	background-color: #202020;
+/* Neobrutalist Design System
+  Primary: Bold Yellow #F1B51C
+  Secondary: Pure Black
+  Style: Heavy borders, offset shadows, raw typography
+*/
+
+@layer base {
+  /* Globalne zmienne CSS dla design systemu */
+  :root {
+    --background: oklch(98.765% 0.01749 92.694); /* tło strony */
+    --foreground: oklch(0% 0 0); /* kolor tekstu */
+    --card: oklch(98.765% 0.01749 92.694); /* tło kart/boxów */
+    --card-foreground: oklch(0% 0 0); /* kolor tekstu w kartach */
+    --primary: oklch(80.694% 0.16055 83.53); /* główny kolor akcentu */
+    --primary-foreground: oklch(0% 0 0); /* tekst na primary */
+    --secondary: oklch(0% 0 0); /* kolor drugorzędny */
+    --secondary-foreground: oklch(100% 0 0); /* tekst na secondary */
+
+    --muted: oklch(63.009% 0.00007 271.152); /* tło elementów “wyciszonych” */
+    --muted-foreground: oklch(96% 0 0); /* tekst dla wyciszonych elementów */
+
+    /* Neobrutalist custom properties */
+    --border: 0 0% 0%; /* kolor borderów */
+    --brutal-border: 4px; /* grubość borderów w neobrutalistycznym stylu */
+    --brutal-shadow: 6px 6px 0px 0px hsl(0 0% 0%); /* offset shadow standard */
+    --brutal-shadow-hover: 8px 8px 0px 0px hsl(0 0% 0%); /* shadow przy hover */
+    --brutal-shadow-active: 2px 2px 0px 0px hsl(0 0% 0%); /* shadow przy kliknięciu */
+
+    --radius: 0; /* promień borderów */
+    --sidebar-background: oklch(98% 0 0); /* tło sidebaru */
+    --sidebar-foreground: oklch(0% 0 0); /* tekst sidebaru */
+  }
+
+  /* Dark mode: nadpisanie zmiennych w trybie .dark */
+  .dark {
+    --background: oklch(5% 0 0);
+    --foreground: oklch(100% 0 0);
+    --card: oklch(8% 0 0);
+    --card-foreground: oklch(100% 0 0);
+
+    --brutal-shadow: 6px 6px 0px 0px hsl(45 89% 53%);
+    --brutal-shadow-hover: 8px 8px 0px 0px hsl(45 89% 53%);
+    --brutal-shadow-active: 2px 2px 0px 0px hsl(45 89% 53%);
+
+    --sidebar-background: oklch(8% 0 0);
+    --sidebar-foreground: oklch(100% 0 0);
+  }
+
+  /* Globalny base styles */
+  body {
+    @apply bg-background text-foreground font-sans; /* Tailwind utilities dla tła i tekstu */
+    font-family: "Roboto", sans-serif; /* fallback font */
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Fraunces", sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "Space Mono", monospace; /* font monospace dla kodu */
+  }
+
+  /* domyślne border-color dla wszystkich elementów */
+  * {
+    @apply border-[var(--border)];
+  }
+}
+
+/* @theme inline generuje Tailwind utility classes na podstawie zmiennych */
+@theme inline {
+  --color-background: var(--background); /* np. bg-background */
+  --color-foreground: var(--foreground); /* np. text-foreground */
+  --color-primary: var(--primary); /* np. text-primary */
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --font-roboto: "Roboto", sans-serif;
+  --font-fraunces: "Fraunces", serif;
+}
+
+@layer utilities {
+  /* Custom utility classes neobrutal */
+
+  .brutal-border {
+    border-top-width: var(--brutal-border);
+    border-right-width: var(--brutal-border);
+    border-bottom-width: var(--brutal-border);
+    border-left-width: var(--brutal-border);
+    border-style: solid;
+  }
+
+  .brutal-shadow {
+    box-shadow: var(--brutal-shadow);
+    transition:
+      box-shadow 0.15s ease,
+      transform 0.15s ease; /* animacja hover/active */
+  }
+
+  .brutal-shadow-hover {
+    box-shadow: var(--brutal-shadow-hover);
+  }
+
+  .brutal-shadow-active {
+    box-shadow: var(--brutal-shadow-active);
+  }
+
+  .brutal-btn {
+    border: var(--brutal-border) solid hsl(var(--border));
+    border-radius: 25px;
+    box-shadow: var(--brutal-shadow);
+    transition: all 0.15s ease;
+  }
+
+  .brutal-btn:hover {
+    box-shadow: var(--brutal-shadow-hover);
+    transform: translate(-2px, -2px); /* efekt unoszenia przy hover */
+  }
+
+  .brutal-btn:active {
+    box-shadow: var(--brutal-shadow-active);
+    transform: translate(2px, 2px); /* efekt wciskania przy kliknięciu */
+  }
+
+  .brutal-card {
+    border: var(--brutal-border) solid hsl(var(--border));
+    box-shadow: var(--brutal-shadow);
+    background-color: var(--card);
+  }
+
+  /*
+  .brutal-card:hover {
+    box-shadow: var(--brutal-shadow-hover);
+    transform: translate(-2px, -2px); 
+  }*/
 }
