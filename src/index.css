@@ -10,7 +10,7 @@
 @layer base {
   /* Globalne zmienne CSS dla design systemu */
   :root {
-    --background: oklch(98.765% 0.01749 92.694); /* tło strony */
+    --background: oklch(97.001% 0.04168 92.208); /* tło strony */
     --foreground: oklch(0% 0 0); /* kolor tekstu */
     --card: oklch(98.765% 0.01749 92.694); /* tło kart/boxów */
     --card-foreground: oklch(0% 0 0); /* kolor tekstu w kartach */

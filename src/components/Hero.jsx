@@ -8,7 +8,10 @@ export default function Hero() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 py-20 bg-background">
+    <section
+      id="hero"
+      className="min-h-screen flex items-center justify-center px-6 py-20 bg-background"
+    >
       <div className="flex w-full max-w-5xl">
         <div className="w-full md:w-1/2 flex flex-col items-end mt-8 gap-5">
           {/* max-w-5xl w-full - pattern dla containerów w centrum strony, jeśli parent jest wiekszy niż1024px to element nie przekroczy tej szerokości, jeśli jest węższy to się dopasuje*/}
@@ -21,11 +24,11 @@ export default function Hero() {
             eiusmod tempor incididunt ut labore et dolore magna aliqua.
           </p>
           <div>
-            <button onClick={() => scrollToSection("about")}>
+            <button onClick={() => scrollToSection("#about")}>
               <img
                 src={arrowDown}
                 alt="Arrow down"
-                className="h-16 w-auto mt-5"
+                className="h-16 w-auto mt-5 cursor-pointer transition-transform duration-300 hover:translate-y-5"
               />
             </button>
           </div>
