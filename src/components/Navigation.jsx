@@ -66,7 +66,7 @@ export default function Navigation() {
   return (
     <nav
       ref={navRef}
-      className="fixed top-0 left-0 right-0 z-50 bg-background brutal-border !border-t-0 !border-x-0"
+      className="fixed w-screen top-0 left-0 right-0 z-50 bg-background brutal-border !border-t-0 !border-x-0"
     >
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between ">
         {/* logo */}

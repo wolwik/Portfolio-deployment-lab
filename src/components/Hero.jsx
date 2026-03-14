@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center px-6 py-20 bg-background"
+      className="min-h-screen flex items-center justify-center px-6 pt-10 bg-background"
     >
       <div className="flex w-full max-w-5xl">
         <div className="w-full md:w-1/2 flex flex-col items-end mt-8 gap-5">
@@ -19,9 +19,10 @@ export default function Hero() {
           <span className="inline-block brutal-border bg-primary text-primary-foreground px-4 py-2 font-fraunces text-lg font-bold  rounded-[25px]">
             Frontend Developer
           </span>
-          <p className="text-lg text-right max-w-[450px]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          <p className="md:text-lg text-right max-w-[450px]">
+            Projektuję interfejsy i zamieniam je w działające aplikacje webowe.
+            Łączę UX, frontend i podstawy pracy z backendem, aby budować
+            kompletne rozwiązania.
           </p>
           <div>
             <button onClick={() => scrollToSection("#about")}>

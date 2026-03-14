@@ -1,7 +1,7 @@
 const projects = [
   {
     id: "1" /* renderowanie od tyłu! */,
-    title: "Strona wypożyczalni samooochodów",
+    title: "Strona wypożyczalni samochodów",
     year: "Październik 2025",
     cover: "",
     gallery: ["", ""],
@@ -16,7 +16,7 @@ const projects = [
   },
   {
     id: "1" /* renderowanie od tyłu! */,
-    title: "Strona wypożyczalni samooochodów",
+    title: "Strona wypożyczalni samochodów",
     year: "Październik 2025",
     cover: "",
     gallery: ["", ""],

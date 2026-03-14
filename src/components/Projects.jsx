@@ -4,6 +4,7 @@ import projects from "../../data/projects.js";
 import projectPreview from "../assets/jjj.jpg";
 import Gallery from "./Gallery.jsx";
 import MyGallery from "./MyGallery.jsx";
+import Number from "./ui/Number";
 
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null);
@@ -24,15 +25,11 @@ export default function Projects() {
   return (
     <section
       id="#projects"
-      className="min-h-screen flex flex-row items-center justify-center px-6 py-20 bg-background"
+      className="min-h-screen flex flex-row items-center justify-center px-6 bg-background"
     >
       <div className="flex flex-col w-full max-w-5xl">
-        <div>
-          <span className="inline-block brutal-border bg-primary text-primary-foreground px-4 py-2 font-fraunces text-lg font-bold  rounded-[25px]">
-            3.
-          </span>
-          <h1>Projekty</h1>
-        </div>
+        <Number articleIndex={"4."} />
+        <h1 className="text-4xl font-black">Projekty</h1>
 
         {/* projects */}
         <div>
@@ -40,7 +37,7 @@ export default function Projects() {
             return (
               <article
                 key={project.projectId}
-                className="brutal-card rounded-2xl flex justify-between p-8 my-6 "
+                className="brutal-card rounded-2xl flex justify-between p-8 my-6"
               >
                 <div className="flex flex-col gap-3 md:pr-14">
                   {/* details */}

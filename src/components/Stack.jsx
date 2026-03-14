@@ -1,24 +1,47 @@
+import StackElement from "./StackElement";
+import Number from "./ui/Number";
+
 export default function Stack() {
   return (
-    <section className="min-h-screen flex flex-row items-center justify-center px-6 py-20 bg-background">
-      <div className="flex w-full max-w-5xl">
-        <div>
-          <span className="inline-block brutal-border bg-primary text-primary-foreground px-4 py-2 font-fraunces text-lg font-bold  rounded-[25px]">
-            2.
-          </span>
-          <h1>Jak pracuję?</h1>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-            culpa qui officia deserunt mollit anim id est laborum.
-          </p>
+    <section
+      id="#stack"
+      className="min-h-screen flex flex-row items-center justify-center px-6 bg-background text-foreground"
+    >
+      <div className="flex flex-col w-full max-w-6xl">
+        <div className="flex flex-col items-center">
+          <Number articleIndex={"2."} />
+          <h1 className="text-4xl font-black">Stack technologiczny</h1>
         </div>
-        <div>
-          <h2>Jak pracuję?</h2>
+
+        <div className="flex flex-col md:flex-row justify-around gap-2 md:gap-5">
+          <article className="flex-1  p-8 md:p-10 my-6">
+            <h2 className="text-3xl text-center font-black mb-7">Frontend</h2>
+            <div className="grid grid-cols-4 gap-3 md:gap-7 flex-wrap">
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+            </div>
+          </article>
+          <article className="flex-1 p-8 md:p-10 my-6">
+            <h2 className="text-3xl text-center font-black mb-7">Fullstack</h2>
+            <div className="grid grid-cols-4 gap-3 md:gap-7 flex-wrap">
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+              <StackElement />
+            </div>
+          </article>
         </div>
       </div>
     </section>

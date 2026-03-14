@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,100;1,9..144,100..900,100&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,100;1,9..144,100..900,100&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
 /* Neobrutalist Design System
@@ -32,6 +32,7 @@
     --radius: 0; /* promień borderów */
     --sidebar-background: oklch(98% 0 0); /* tło sidebaru */
     --sidebar-foreground: oklch(0% 0 0); /* tekst sidebaru */
+    --cursor-url: url("/black-cursor.png");
   }
 
   /* Dark mode: nadpisanie zmiennych w trybie .dark */
@@ -52,9 +53,11 @@
   /* Globalny base styles */
   body {
     @apply bg-background text-foreground font-sans; /* Tailwind utilities dla tła i tekstu */
-    font-family: "Roboto", sans-serif; /* fallback font */
+    font-family: "Plus Jakarta Sans", sans-serif; /* fallback font */
+    font-weight: 500;
     line-height: 1.5;
     margin: 0;
+    cursor: var(--cursor-url), auto;
   }
 
   h1,
@@ -64,6 +67,16 @@
   h5,
   h6 {
     font-family: "Fraunces", sans-serif;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  @media (min-width: 600px) {
+    p {
+      font-size: 18px;
+    }
   }
 
   code,
