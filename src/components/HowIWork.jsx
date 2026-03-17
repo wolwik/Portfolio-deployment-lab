@@ -19,15 +19,17 @@ export default function HowIWork() {
                 <>
                   <h2 className="text-2xl my-3">{step.title}</h2>
 
-                  <p>{step.desc}</p>
+                  <div className="flex flex-row-reverse">
+                    <p>{step.desc}</p>
 
-                  {!isLast && (
-                    <img
-                      src={arrowDown}
-                      alt="Arrow down"
-                      className="h-10 w-auto my-5 "
-                    />
-                  )}
+                    {!isLast && (
+                      <img
+                        src={arrowDown}
+                        alt="Arrow down"
+                        className="h-15 w-auto my-5 mx-4"
+                      />
+                    )}
+                  </div>
                 </>
               );
             })}
