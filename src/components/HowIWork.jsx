@@ -1,5 +1,5 @@
 import Number from "./ui/Number";
-import arrowDown from "../assets/arrow_down.svg";
+import arrowDown from "../assets/arrow_down_long.svg";
 import howiwork from "../../data/howiwork.js";
 
 export default function HowIWork() {
@@ -11,24 +11,25 @@ export default function HowIWork() {
       <div className="flex w-full max-w-5xl">
         <div>
           <Number articleIndex={"3."} />
-          <h1 className="text-4xl font-black">Jak pracuję?</h1>
+          <h1 className="text-4xl font-black">Tak pracuję</h1>
           <div className="my-10">
             {howiwork.map((step, index) => {
               const isLast = index === howiwork.length - 1;
               return (
                 <>
-                  <h2 className="text-2xl my-3">{step.title}</h2>
+                  <div className="grid grid-cols-[auto_1fr] grid-rows-[auto_auto] items-start gap-x-5 md:gap-x-12 mb-14">
+                    <h1 className="text-4xl font-black text-center opacity-50">
+                      {index + 1}
+                    </h1>
+                    <h2 className="text-2xl">{step.title}</h2>
 
-                  <div className="flex flex-row-reverse">
-                    <p>{step.desc}</p>
+                    <img
+                      src={arrowDown}
+                      alt="Arrow down"
+                      className={`h-10 w-auto mt-8 mx-4 ${isLast ? "invisible" : ""}`}
+                    />
 
-                    {!isLast && (
-                      <img
-                        src={arrowDown}
-                        alt="Arrow down"
-                        className="h-15 w-auto my-5 mx-4"
-                      />
-                    )}
+                    <p className="mt-1">{step.desc}</p>
                   </div>
                 </>
               );

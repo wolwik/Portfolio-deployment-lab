@@ -57,7 +57,10 @@
     font-weight: 500;
     line-height: 1.5;
     margin: 0;
-    cursor: var(--cursor-url), auto;
+  }
+
+  * {
+    cursor: none !important;
   }
 
   h1,

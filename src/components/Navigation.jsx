@@ -4,8 +4,10 @@ import logoS from "../assets/logo_s.png";
 
 export default function Navigation() {
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Projects", href: "#projects" },
+    { name: "Kim jestem?", href: "#about" },
+    { name: "Technologie", href: "#stack" },
+    { name: "Tak pracuję", href: "#howiwork" },
+    { name: "Projekty", href: "#projects" },
   ];
 
   const [isOpen, setIsOpen] = useState(false);
@@ -73,7 +75,7 @@ export default function Navigation() {
 
         <button
           onClick={() => scrollToSection("#")}
-          className={`transition-all duration-400 ease-out ${
+          className={` transition-all duration-400 ease-out ${
             showLogo ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
         >

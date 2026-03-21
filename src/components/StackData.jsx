@@ -9,7 +9,7 @@ export default function StackData({ fieldParam }) {
   const filteredStack = stack.filter((tech) => tech.field === fieldParam);
 
   return (
-    <div className="grid grid-cols-3 gap-4 md:gap-5 flex-wrap ">
+    <div className="grid grid-cols-3 gap-4 md:gap-5 flex-wrap">
       {filteredStack.map((tech) => {
         const { data } = supabase.storage
           .from("tech_stack_icons")
@@ -18,9 +18,9 @@ export default function StackData({ fieldParam }) {
         return (
           <div
             key={tech.id}
-            className="brutal-card rounded-2xl p-2 flex flex-col items-center transition-transform duration-300 hover:-translate-y-2 hover:-translate-x-1"
+            className="brutal-card rounded-2xl py-4 flex flex-col items-center transition-transform duration-300 hover:-translate-y-2 hover:-translate-x-1"
           >
-            <img src={data.publicUrl} className="w-16 md:w-20 h-auto "></img>
+            <img src={data.publicUrl} className="w-12 md:w-16 h-auto "></img>
             <p className="text-sm md:text-base mt-2">{tech.name}</p>
           </div>
         );

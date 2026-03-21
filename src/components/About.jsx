@@ -1,4 +1,4 @@
-import about from "../../data/about.js";
+import about from "../../data/about.jsx";
 import Number from "./ui/Number";
 
 export default function About() {
