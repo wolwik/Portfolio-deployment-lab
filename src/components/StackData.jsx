@@ -10,7 +10,7 @@ export default function StackData({ fieldParam }) {
 
   return (
     <div className="grid grid-cols-3 gap-4 md:gap-5 flex-wrap">
-      {filteredStack.map((tech) => {
+      {filteredStack?.map((tech) => {
         const { data } = supabase.storage
           .from("tech_stack_icons")
           .getPublicUrl(tech.file_path);
