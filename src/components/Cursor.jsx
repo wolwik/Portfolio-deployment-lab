@@ -41,7 +41,7 @@ export default function Cursor() {
         width: "26px",
         pointerEvents: "none",
         transform: "translate(-50%, -50%)",
-        zIndex: 70,
+        zIndex: 500,
       }}
     />
   );

@@ -1,8 +1,14 @@
 import { AnimatePresence, motion } from "motion/react";
-import MyGallery from "./MyGallery.jsx";
 import { useState } from "react";
 import { useProjects } from "../hooks/useProject.js";
 import { supabase } from "../supabaseClient.js";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export default function ProjectsData() {
   const { projects, loading } = useProjects();
@@ -90,25 +96,27 @@ export default function ProjectsData() {
       </div>
 
       <AnimatePresence>
+        {/* desktop */}
         {activeProjectModal && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-0 z-120 bg-black/70 flex items-center justify-center p-6"
+            className="fixed inset-0 flex items-center justify-center z-120 bg-black/70 p-6"
             onClick={() => setActiveProject(null)}
           >
+            {/* mobile */}
             <motion.div
               initial={{ opacity: 0, y: 28, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 28, scale: 0.97 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
-              className="brutal-card w-full max-w-8xl  overflow-y-auto p-6 space-y-5"
+              className="brutal-card w-full max-w-6xl overflow-y-auto p-6 space-y-5"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="flex flex-row">
-                <div>
+                <div className="max-h-[90vh] overflow-y-auto">
                   <h4 className="text-xl font-bold">
                     {activeProjectModal.title}
                   </h4>
@@ -179,9 +187,27 @@ export default function ProjectsData() {
                   </div>
                 </div>
 
-                <div>
-                  <MyGallery />
-                </div>
+                {/* CAROUSEL */}
+                <Carousel className="w-full max-w-md ">
+                  <CarouselContent>
+                    {activeProjectModal?.gallery?.map((img, index) => {
+                      const { data } = supabase.storage
+                        .from("projects_data")
+                        .getPublicUrl(img);
+                      return (
+                        <CarouselItem key={index}>
+                          <img
+                            src={data.publicUrl}
+                            alt={`Project image ${index}`}
+                            className="rounded-lg w-full h-full object-contain"
+                          />
+                        </CarouselItem>
+                      );
+                    })}
+                  </CarouselContent>
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </Carousel>
               </div>
             </motion.div>
           </motion.div>
