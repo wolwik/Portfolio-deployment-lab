@@ -1,5 +1,5 @@
 .noise {
-  background-image: url("/noiseeee.png");
+  background-image: url("../assets/noiseeee.png");
   animation: noise 0.2s infinite;
   top: -50%;
   left: -50%;
