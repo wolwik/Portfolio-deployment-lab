@@ -13,7 +13,7 @@ const howiwork = [
   },
   {
     title: "Integracja",
-    desc: "Gdy wszystko działa i wygląda dobrze, usuwam tane testowe i podłączam APO lub backend z rzeczywistymi danymi. Usuwam mocki i podłączam API lub backend z konkretnymi danymi. Gotowy projekt wdrażam na hostingu i konfiguruję domenę - strona jest dostępna w internecie!",
+    desc: "Gdy wszystko działa i wygląda dobrze, usuwam mocki i podłączam API lub backend z konkretnymi danymi. Gotowy projekt wdrażam na hostingu i konfiguruję domenę - strona jest dostępna w internecie!",
   },
 ];
 
