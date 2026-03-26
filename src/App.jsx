@@ -31,7 +31,7 @@ function App() {
         <Hero />
         <About />
         <Stack />
-        <HowIWork />
+        {/*<HowIWork />*/}
         <Projects />
         <Footer />
       </div>
