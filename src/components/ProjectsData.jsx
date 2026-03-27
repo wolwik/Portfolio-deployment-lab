@@ -89,7 +89,7 @@ export default function Projects() {
           return (
             <article
               key={project.id}
-              className="brutal-card rounded-2xl flex justify-between p-8 my-6 cursor-pointer"
+              className="brutal-card rounded-2xl flex justify-between items-center p-8 my-6 cursor-pointer"
             >
               <div className="flex flex-col gap-3 md:pr-14">
                 <h3 className="text-3xl font-bold">{project.title}</h3>
@@ -130,11 +130,11 @@ export default function Projects() {
               </div>
 
               {/* Cover image */}
-              <div className="hidden md:block w-[250px] h-[250px] flex-shrink-0 overflow-hidden rounded-2xl">
+              <div className="hidden md:block w-[250px] h-[250px] flex-shrink-0 border rounded-3xl overflow-hidden ">
                 <img
                   src={data.publicUrl}
                   alt="Project preview"
-                  className="w-full h-full object-cover border-transparent rounded-xl"
+                  className="w-full h-full object-cover rounded-3xl"
                 />
               </div>
             </article>
