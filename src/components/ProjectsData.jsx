@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useProjects } from "../hooks/useProject.js";
 import { supabase } from "../supabaseClient.js";
 import {
@@ -9,9 +9,25 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import iphone12mockup from "../assets/iphone-12-mockup.png";
+import "./phone.css";
 
-const ProjectGallery = ({ images }) => {
+const ProjectGallery = ({ images, isMobile }) => {
   const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "ArrowLeft") {
+        setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+      } else if (event.key === "ArrowRight") {
+        setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [images.length]);
 
   if (!images?.length) return null;
 
@@ -20,14 +36,26 @@ const ProjectGallery = ({ images }) => {
       {/* Main image */}
       <div
         className="overflow-hidden flex items-center justify-center"
-        style={{ height: "400px" }}
+        style={{ height: "600px" }}
       >
-        <img
-          src={images[current]}
-          alt={`Screenshot ${current + 1}`}
-          className="max-w-full max-h-full object-contain"
-          loading="lazy"
-        />
+        {isMobile ? (
+          <div className="phone">
+            <img
+              src={images[current]}
+              alt={`Screenshot ${current + 1}`}
+              className="screen max-w-full max-h-full object-contain"
+              loading="lazy"
+            />
+            <img src={iphone12mockup} className="frame" />
+          </div>
+        ) : (
+          <img
+            src={images[current]}
+            alt={`Screenshot ${current + 1}`}
+            className="max-w-full max-h-full object-contain"
+            loading="lazy"
+          />
+        )}
       </div>
 
       {/* Navigation */}
@@ -89,7 +117,7 @@ export default function Projects() {
           return (
             <article
               key={project.id}
-              className="brutal-card rounded-2xl flex justify-between items-center p-8 my-6 cursor-pointer"
+              className="brutal-card flex justify-between items-center p-8 my-6 cursor-pointer"
             >
               <div className="flex flex-col gap-3 md:pr-14">
                 <h3 className="text-3xl font-bold">{project.title}</h3>
@@ -130,11 +158,11 @@ export default function Projects() {
               </div>
 
               {/* Cover image */}
-              <div className="hidden md:block w-[250px] h-[250px] flex-shrink-0 border rounded-3xl overflow-hidden ">
+              <div className="hidden md:block w-64 h-64 shrink-0 border border-transparent rounded-[20px] overflow-hidden">
                 <img
                   src={data.publicUrl}
                   alt="Project preview"
-                  className="w-full h-full object-cover rounded-3xl"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </article>
@@ -147,11 +175,11 @@ export default function Projects() {
         open={!!selectedProject}
         onOpenChange={() => setSelectedProject(null)}
       >
-        <DialogContent className="max-w-[90vw] sm:max-w-md md:max-w-3xl lg:max-w-6xl max-h-[90vh] overflow-y-auto brutal-card bg-background p-6">
+        <DialogContent className="max-w-[90vw] sm:max-w-md md:max-w-3xl lg:max-w-6xl max-h-[90vh] overflow-y-auto brutal-card bg-background p-6 md:p-15">
           {selectedProject && (
             <>
               <DialogHeader>
-                <DialogTitle className="text-2xl md:text-3xl font-bold">
+                <DialogTitle className="text-4xl md:text-3xl font-fraunces font-black">
                   {selectedProject.title}
                 </DialogTitle>
                 <DialogDescription className="sr-only">
@@ -175,13 +203,13 @@ export default function Projects() {
                   {selectedProject.long_desc?.map((block, i) => {
                     if (block.type === "heading")
                       return (
-                        <h3 key={i} className="text-2xl font-black">
+                        <h3 key={i} className="text-2xl font-bold">
                           {block.text}
                         </h3>
                       );
                     if (block.type === "paragraph")
                       return (
-                        <p key={i} className="pt-3 mb-7">
+                        <p key={i} className="pt-3 mb-7 ">
                           {block.text}
                         </p>
                       );
@@ -199,6 +227,10 @@ export default function Projects() {
                       .getPublicUrl(img);
                     return data.publicUrl;
                   })}
+                  isMobile={
+                    selectedProject.is_mobile === true ||
+                    selectedProject.is_mobile === "true"
+                  }
                 />
               </div>
 

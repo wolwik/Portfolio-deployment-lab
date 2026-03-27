@@ -1,0 +1,19 @@
+.phone {
+  position: relative;
+  width: 270px;
+}
+
+.screen {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: 243px;
+  height: 522px;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+.frame {
+  width: 100%;
+  position: relative;
+}

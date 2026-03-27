@@ -18,7 +18,7 @@ export default function StackData({ fieldParam }) {
         return (
           <div
             key={tech.id}
-            className="brutal-card rounded-2xl py-4 flex flex-col items-center transition-transform duration-300 hover:-translate-y-2 hover:-translate-x-1"
+            className="brutal-btn bg-[#fffbee] rounded-2xl py-4 flex flex-col items-center"
           >
             <img src={data.publicUrl} className="w-12 md:w-16 h-auto "></img>
             <p className="text-sm md:text-base mt-2">{tech.name}</p>

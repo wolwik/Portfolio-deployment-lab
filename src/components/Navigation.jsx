@@ -6,7 +6,6 @@ export default function Navigation() {
   const navLinks = [
     { name: "Kim jestem?", href: "#about" },
     { name: "Technologie", href: "#stack" },
-    { name: "Tak pracuję", href: "#howiwork" },
     { name: "Projekty", href: "#projects" },
   ];
 
@@ -97,7 +96,7 @@ export default function Navigation() {
             onClick={() => scrollToSection("#contact")}
             className="brutal-btn bg-primary text-primary-foreground px-4 py-2 font-fraunces text-lg font-bold mt-2"
           >
-            Hire me
+            Kontakt
           </button>
         </div>
 
