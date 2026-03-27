@@ -34,10 +34,7 @@ const ProjectGallery = ({ images, isMobile }) => {
   return (
     <div className="relative w-full">
       {/* Main image */}
-      <div
-        className="overflow-hidden flex items-center justify-center"
-        style={{ height: "600px" }}
-      >
+      <div className="overflow-hidden flex items-center justify-center">
         {isMobile ? (
           <div className="phone">
             <img
@@ -117,7 +114,7 @@ export default function Projects() {
           return (
             <article
               key={project.id}
-              className="brutal-card flex justify-between items-center p-8 my-6 cursor-pointer"
+              className="brutal-card flex justify-between items-center p-8 my-6 cursor-pointers"
             >
               <div className="flex flex-col gap-3 md:pr-14">
                 <h3 className="text-3xl font-bold">{project.title}</h3>
@@ -142,7 +139,7 @@ export default function Projects() {
                       href={project.link_page}
                       target="_blank"
                       rel="noreferrer"
-                      className="brutal-btn font-fraunces font-black text-sm md:text-lg bg-primary text-primary-foreground px-7 py-1 flex items-center gap-2 "
+                      className="brutal-btn font-fraunces font-black md:text-lg bg-primary text-primary-foreground px-5 py-2 flex items-center gap-2"
                     >
                       strona
                     </a>
@@ -150,9 +147,9 @@ export default function Projects() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="brutal-btn font-fraunces font-black text-sm md:text-lg bg-background px-6 py-1 md:py-3 flex items-center gap-2 cursor-pointer"
+                    className="brutal-btn font-fraunces font-black md:text-lg bg-background px-5 py-2 flex items-center gap-2 cursor-pointer"
                   >
-                    czytaj więcej
+                    szczegóły
                   </button>
                 </div>
               </div>
@@ -179,14 +176,14 @@ export default function Projects() {
           {selectedProject && (
             <>
               <DialogHeader>
-                <DialogTitle className="text-4xl md:text-3xl font-fraunces font-black">
+                <DialogTitle className="text-3xl md:text-4xl font-fraunces font-black">
                   {selectedProject.title}
                 </DialogTitle>
                 <DialogDescription className="sr-only">
                   Details for {selectedProject.title}
                 </DialogDescription>
 
-                {/* Tech badges */}
+                {/* Tech badges 
                 <div className="flex flex-wrap gap-2 mt-3">
                   {selectedProject.tech?.map((t) => (
                     <span
@@ -197,6 +194,7 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
+                */}
 
                 {/* Description */}
                 <div className="pt-3">

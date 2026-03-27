@@ -9,7 +9,7 @@ export default function Projects() {
       className="min-h-screen flex flex-row items-center justify-center px-6 bg-background"
     >
       <div className="flex flex-col w-full max-w-5xl">
-        <Number articleIndex={"4."} />
+        <Number articleIndex={"3."} />
         <h1 className="text-4xl font-black">Projekty</h1>
         <ProjectsData />
       </div>
