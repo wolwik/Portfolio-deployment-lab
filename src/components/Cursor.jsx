@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import cursorImg from "../assets/black-cursor.png";
+import pointerImg from "../assets/black-pointer.png";
 
 export default function Cursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -28,11 +30,7 @@ export default function Cursor() {
 
   return (
     <img
-      src={
-        isPointer
-          ? "src/assets/black-pointer.png"
-          : "src/assets/black-cursor.png"
-      }
+      src={isPointer ? pointerImg : cursorImg}
       alt="cursor"
       style={{
         position: "fixed",
