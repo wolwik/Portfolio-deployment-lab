@@ -114,7 +114,7 @@ export default function Projects() {
                       href={project.link_page}
                       target="_blank"
                       rel="noreferrer"
-                      className="brutal-btn font-fraunces font-black bg-primary text-primary-foreground px-5 py-2 flex items-center gap-2 "
+                      className="brutal-btn font-fraunces font-black text-sm md:text-lg bg-primary text-primary-foreground px-7 py-1 flex items-center gap-2 "
                     >
                       strona
                     </a>
@@ -122,7 +122,7 @@ export default function Projects() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="brutal-btn font-fraunces font-black bg-background px-6 py-1 md:py-3 flex items-center gap-2 cursor-pointer"
+                    className="brutal-btn font-fraunces font-black text-sm md:text-lg bg-background px-6 py-1 md:py-3 flex items-center gap-2 cursor-pointer"
                   >
                     czytaj więcej
                   </button>
@@ -147,7 +147,7 @@ export default function Projects() {
         open={!!selectedProject}
         onOpenChange={() => setSelectedProject(null)}
       >
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto brutal-card bg-background p-6">
+        <DialogContent className="max-w-[90vw] sm:max-w-md md:max-w-3xl lg:max-w-6xl max-h-[90vh] overflow-y-auto brutal-card bg-background p-6">
           {selectedProject && (
             <>
               <DialogHeader>
@@ -169,6 +169,25 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
+
+                {/* Description */}
+                <div className="pt-3">
+                  {selectedProject.long_desc?.map((block, i) => {
+                    if (block.type === "heading")
+                      return (
+                        <h3 key={i} className="text-2xl font-black">
+                          {block.text}
+                        </h3>
+                      );
+                    if (block.type === "paragraph")
+                      return (
+                        <p key={i} className="pt-3 mb-7">
+                          {block.text}
+                        </p>
+                      );
+                    return null;
+                  })}
+                </div>
               </DialogHeader>
 
               {/* Gallery */}
@@ -183,25 +202,14 @@ export default function Projects() {
                 />
               </div>
 
-              {/* Description */}
-              <div className="pt-6">
-                {selectedProject.long_desc?.map((block, i) => {
-                  if (block.type === "heading")
-                    return <h3 key={i}>{block.text}</h3>;
-                  if (block.type === "paragraph")
-                    return <p key={i}>{block.text}</p>;
-                  return null;
-                })}
-              </div>
-
               {/* Links */}
-              <div className="flex flex-wrap gap-3 pt-6">
+              <div className="flex flex-wrap justify-center gap-3 pt-6">
                 {selectedProject.link_page && (
                   <a
                     href={selectedProject.link_page}
                     target="_blank"
                     rel="noreferrer"
-                    className="brutal-btn bg-primary text-primary-foreground px-5 py-2 font-bold uppercase text-xs"
+                    className="brutal-btn font-fraunces font-black md:text-lg bg-primary text-primary-foreground px-5 py-2 flex items-center gap-2 "
                   >
                     strona
                   </a>
@@ -211,7 +219,7 @@ export default function Projects() {
                     href={selectedProject.link_repo}
                     target="_blank"
                     rel="noreferrer"
-                    className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs"
+                    className="brutal-btn font-fraunces font-black md:text-lg bg-black text-background px-5 py-2 flex items-center gap-2"
                   >
                     repozytorium
                   </a>
@@ -221,17 +229,19 @@ export default function Projects() {
                     href={selectedProject.link_behance}
                     target="_blank"
                     rel="noreferrer"
-                    className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs"
+                    className="brutal-btn font-fraunces font-black md:text-lg bg-pink-400 text-black px-5 py-2 flex items-center gap-2"
                   >
                     behance
                   </a>
                 )}
+                {/*
                 <button
                   onClick={() => setSelectedProject(null)}
                   className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs"
                 >
                   zamknij
                 </button>
+                */}
               </div>
             </>
           )}
