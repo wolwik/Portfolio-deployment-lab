@@ -1,56 +1,101 @@
-import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useProjects } from "../hooks/useProject.js";
 import { supabase } from "../supabaseClient.js";
 import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export default function ProjectsData() {
-  const { projects, loading } = useProjects();
-  const [activeProject, setActiveProject] = useState(null);
+const ProjectGallery = ({ images }) => {
+  const [current, setCurrent] = useState(0);
 
-  const featuredProjects = projects?.filter((proj) => proj.is_featured); //must be true
+  if (!images?.length) return null;
 
-  const activeProjectModal = projects?.find(
-    (proj) => proj.id === activeProject,
+  return (
+    <div className="relative w-full">
+      {/* Main image */}
+      <div
+        className="brutal-border overflow-hidden bg-muted flex items-center justify-center"
+        style={{ height: "400px" }}
+      >
+        <img
+          src={images[current]}
+          alt={`Screenshot ${current + 1}`}
+          className="max-w-full max-h-full object-contain"
+          loading="lazy"
+        />
+      </div>
+
+      {/* Navigation */}
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={() =>
+              setCurrent((p) => (p === 0 ? images.length - 1 : p - 1))
+            }
+            className="absolute left-2 top-1/2 -translate-y-1/2 brutal-btn bg-background p-2"
+            aria-label="Previous image"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            onClick={() =>
+              setCurrent((p) => (p === images.length - 1 ? 0 : p + 1))
+            }
+            className="absolute right-2 top-1/2 -translate-y-1/2 brutal-btn bg-background p-2"
+            aria-label="Next image"
+          >
+            <ChevronRight size={20} />
+          </button>
+
+          {/* Dots */}
+          <div className="flex justify-center gap-2 mt-3">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                className={`w-3 h-3 brutal-border transition-colors ${i === current ? "bg-primary" : "bg-muted"}`}
+                aria-label={`Go to image ${i + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
   );
+};
+
+export default function Projects() {
+  const { projects, loading } = useProjects();
+  const [selectedProject, setSelectedProject] = useState(null);
 
   if (loading) return <p>Loading...</p>;
 
-  const toggleProjectDetails = (projectId) => {
-    setActiveProject((currentProject) =>
-      currentProject === projectId ? null : projectId,
-    );
-  };
-
-  {
-    /* only active project (disabling via supabase)*/
-  }
-
-  if (loading) return <p>Loading...</p>;
+  const featuredProjects = projects?.filter((proj) => proj.is_featured);
 
   return (
     <>
       <div>
         {featuredProjects.map((project) => {
+          const coverPath = project.cover?.trim().replace(/^"|"$/g, "");
           const { data } = supabase.storage
             .from("projects_data")
-            .getPublicUrl(project.cover);
+            .getPublicUrl(coverPath);
 
           return (
             <article
               key={project.id}
-              className="brutal-card rounded-2xl flex justify-between p-8 my-6"
+              className="brutal-card rounded-2xl flex justify-between p-8 my-6 cursor-pointer"
             >
               <div className="flex flex-col gap-3 md:pr-14">
                 <h3 className="text-3xl font-bold">{project.title}</h3>
                 <p className="text-lg">{project.short_desc}</p>
-                {/* tech stack */}
+
+                {/* Tech stack */}
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.tech?.map((tech) => (
                     <span
@@ -76,18 +121,20 @@ export default function ProjectsData() {
                   )}
                   <button
                     type="button"
-                    onClick={() => toggleProjectDetails(project.id)}
+                    onClick={() => setSelectedProject(project)}
                     className="brutal-btn font-fraunces font-black bg-background px-6 py-1 md:py-3 flex items-center gap-2 cursor-pointer"
                   >
                     czytaj więcej
                   </button>
                 </div>
               </div>
-              <div className="hidden md:block max-w-[250px] flex items-center ">
+
+              {/* Cover image */}
+              <div className="hidden md:block w-[250px] h-[250px] flex-shrink-0 overflow-hidden rounded-2xl">
                 <img
                   src={data.publicUrl}
                   alt="Project preview"
-                  className="rounded-lg"
+                  className="w-full h-full object-cover border-transparent rounded-xl"
                 />
               </div>
             </article>
@@ -95,124 +142,101 @@ export default function ProjectsData() {
         })}
       </div>
 
-      <AnimatePresence>
-        {/* desktop */}
-        {activeProjectModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-0 flex items-center justify-center z-120 bg-black/70 p-6"
-            onClick={() => setActiveProject(null)}
-          >
-            {/* mobile */}
-            <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 28, scale: 0.97 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="brutal-card w-full max-w-6xl overflow-y-auto p-6 space-y-5"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <div className="flex flex-row">
-                <div className="max-h-[90vh] overflow-y-auto">
-                  <h4 className="text-xl font-bold">
-                    {activeProjectModal.title}
-                  </h4>
+      {/* Modal */}
+      <Dialog
+        open={!!selectedProject}
+        onOpenChange={() => setSelectedProject(null)}
+      >
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto brutal-card bg-background p-6">
+          {selectedProject && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="text-2xl md:text-3xl font-bold">
+                  {selectedProject.title}
+                </DialogTitle>
+                <DialogDescription className="sr-only">
+                  Details for {selectedProject.title}
+                </DialogDescription>
 
-                  {/* long_desc render (from JSONB) */}
-
-                  <div className="mt-2 space-y-3">
-                    {activeProjectModal?.long_desc?.map((block, i) => {
-                      if (block.type === "heading")
-                        return <h3 key={i}>{block.text}</h3>;
-                      if (block.type === "paragraph")
-                        return <p key={i}>{block.text}</p>;
-                      return null;
-                    })}
-                  </div>
-
-                  <div>
-                    <div className="flex flex-wrap gap-2">
-                      {activeProjectModal?.tech?.map((tech) => (
-                        <span
-                          key={`${activeProjectModal?.id}-${tech}`}
-                          className="bg-muted text-muted-foreground px-3 py-1 text-xs rounded-[25px]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-3">
-                    {activeProjectModal.link_page && (
-                      <a
-                        href={activeProjectModal.link_page}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="brutal-btn bg-primary text-primary-foreground px-5 py-2 font-bold uppercase text-xs"
-                      >
-                        strona
-                      </a>
-                    )}
-                    {activeProjectModal.link_repo && (
-                      <a
-                        href={activeProjectModal.link_repo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs"
-                      >
-                        repozytorium
-                      </a>
-                    )}
-                    {activeProjectModal.link_behance && (
-                      <a
-                        href={activeProjectModal.link_behance}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs"
-                      >
-                        behance
-                      </a>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setActiveProject(null)}
-                      className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs cursor-pointer"
+                {/* Tech badges */}
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {selectedProject.tech?.map((t) => (
+                    <span
+                      key={t}
+                      className="bg-muted text-white px-3 py-1 text-xs rounded-[25px]"
                     >
-                      zamknij
-                    </button>
-                  </div>
+                      {t}
+                    </span>
+                  ))}
                 </div>
+              </DialogHeader>
 
-                {/* CAROUSEL */}
-                <Carousel className="w-full max-w-md ">
-                  <CarouselContent>
-                    {activeProjectModal?.gallery?.map((img, index) => {
-                      const { data } = supabase.storage
-                        .from("projects_data")
-                        .getPublicUrl(img);
-                      return (
-                        <CarouselItem key={index}>
-                          <img
-                            src={data.publicUrl}
-                            alt={`Project image ${index}`}
-                            className="rounded-lg w-full h-full object-contain"
-                          />
-                        </CarouselItem>
-                      );
-                    })}
-                  </CarouselContent>
-                  <CarouselPrevious />
-                  <CarouselNext />
-                </Carousel>
+              {/* Gallery */}
+              <div className="pt-6">
+                <ProjectGallery
+                  images={selectedProject.gallery?.map((img) => {
+                    const { data } = supabase.storage
+                      .from("projects_data")
+                      .getPublicUrl(img);
+                    return data.publicUrl;
+                  })}
+                />
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              {/* Description */}
+              <div className="pt-6">
+                {selectedProject.long_desc?.map((block, i) => {
+                  if (block.type === "heading")
+                    return <h3 key={i}>{block.text}</h3>;
+                  if (block.type === "paragraph")
+                    return <p key={i}>{block.text}</p>;
+                  return null;
+                })}
+              </div>
+
+              {/* Links */}
+              <div className="flex flex-wrap gap-3 pt-6">
+                {selectedProject.link_page && (
+                  <a
+                    href={selectedProject.link_page}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="brutal-btn bg-primary text-primary-foreground px-5 py-2 font-bold uppercase text-xs"
+                  >
+                    strona
+                  </a>
+                )}
+                {selectedProject.link_repo && (
+                  <a
+                    href={selectedProject.link_repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs"
+                  >
+                    repozytorium
+                  </a>
+                )}
+                {selectedProject.link_behance && (
+                  <a
+                    href={selectedProject.link_behance}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs"
+                  >
+                    behance
+                  </a>
+                )}
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="brutal-btn bg-black text-muted-foreground px-5 py-2 font-bold uppercase text-xs"
+                >
+                  zamknij
+                </button>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
