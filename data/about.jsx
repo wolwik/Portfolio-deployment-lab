@@ -1,3 +1,5 @@
+import linkIcon from "../src/assets/link-icon.png";
+
 const about = [
   <>
     Cześć! Jestem frontend developerem i rozwijam się w kierunku fullstacku.
@@ -23,7 +25,7 @@ const about = [
       rel="noopener noreferrer"
     >
       Studenckiego Festiwalu Informatycznego
-      <img src="src/assets/link-icon.png" className="inline h-[1em] ml-1" />
+      <img src={linkIcon} className="inline h-[1em] ml-1" />
     </a>
     . W tegorocznej 21. edycji zajmowałam się rozwojem strony internetowej,
     implementacją nowego designu oraz tworzeniem interfejsu użytkownika do
