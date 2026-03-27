@@ -19,7 +19,7 @@ const ProjectGallery = ({ images }) => {
     <div className="relative w-full">
       {/* Main image */}
       <div
-        className="brutal-border overflow-hidden bg-muted flex items-center justify-center"
+        className="overflow-hidden flex items-center justify-center"
         style={{ height: "400px" }}
       >
         <img
@@ -53,12 +53,12 @@ const ProjectGallery = ({ images }) => {
           </button>
 
           {/* Dots */}
-          <div className="flex justify-center gap-2 mt-3">
+          <div className="flex justify-center gap-2 mt-5">
             {images.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`w-3 h-3 brutal-border transition-colors ${i === current ? "bg-primary" : "bg-muted"}`}
+                className={`w-3 h-3 border-3 transition-colors ${i === current ? "bg-primary" : "bg-transparent"}`}
                 aria-label={`Go to image ${i + 1}`}
               />
             ))}
@@ -203,7 +203,7 @@ export default function Projects() {
               </div>
 
               {/* Links */}
-              <div className="flex flex-wrap justify-center gap-3 pt-6">
+              <div className="flex flex-wrap justify-center gap-3 md:gap-7 pt-6">
                 {selectedProject.link_page && (
                   <a
                     href={selectedProject.link_page}
