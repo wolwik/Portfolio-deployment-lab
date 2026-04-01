@@ -183,7 +183,10 @@ export default function Projects() {
                   Details for {selectedProject.title}
                 </DialogDescription>
 
-                {/* Tech badges 
+                <p className="text-base md:text-xl font-bold opacity-80">
+                  {selectedProject.date}
+                </p>
+
                 <div className="flex flex-wrap gap-2 mt-3">
                   {selectedProject.tech?.map((t) => (
                     <span
@@ -194,7 +197,6 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-                */}
 
                 {/* Description */}
                 <div className="pt-3">
