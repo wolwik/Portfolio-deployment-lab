@@ -2,6 +2,7 @@ import linkedin from "../assets/linkedin.png";
 import github from "../assets/github.png";
 import behance from "../assets/behance.png";
 import mailicon from "../assets/mail-icon.png";
+import ScrollReveal from "./ui/ScrollReveal";
 
 export default function Footer() {
   return (
@@ -19,16 +20,17 @@ export default function Footer() {
             </p>
             <h1 className="text-4xl font-black mt-4">Skontaktuj się ze mną!</h1>
           </div>
-
-          <div className="brutal-card dark flex w-full p-5 my-8">
-            <img src={mailicon} className="h-15 w-auto mr-5" />
-            <div>
-              <p className="text-lg font-bold">Adres e-mail</p>
-              <p>
-                <a href="mailto:kosoglos34@gmail.com">kosoglos34@gmail.com</a>
-              </p>
+          <ScrollReveal>
+            <div className="brutal-card dark flex w-full p-5 my-8">
+              <img src={mailicon} className="h-15 w-auto mr-5" />
+              <div>
+                <p className="text-lg font-bold">Adres e-mail</p>
+                <p>
+                  <a href="mailto:kosoglos34@gmail.com">kosoglos34@gmail.com</a>
+                </p>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           <div className="flex flex-col md:flex-row justify-between gap-5 md:gap-10 mx-7 md:mx-0">
             <a

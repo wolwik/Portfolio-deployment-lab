@@ -11,6 +11,7 @@ import {
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import iphone12mockup from "../assets/iphone-12-mockup.png";
 import "./phone.css";
+import ScrollReveal from "./ui/ScrollReveal.jsx";
 
 const ProjectGallery = ({ images, isMobile }) => {
   const [current, setCurrent] = useState(0);
@@ -112,57 +113,59 @@ export default function Projects() {
             .getPublicUrl(coverPath);
 
           return (
-            <article
-              key={project.id}
-              className="brutal-card flex justify-between items-center p-8 my-6 cursor-pointers"
-            >
-              <div className="flex flex-col gap-3 md:pr-14">
-                <h3 className="text-3xl font-bold">{project.title}</h3>
-                <p className="text-lg">{project.short_desc}</p>
+            <ScrollReveal>
+              <article
+                key={project.id}
+                className="brutal-card flex justify-between items-center p-8 my-6 cursor-pointers"
+              >
+                <div className="flex flex-col gap-3 md:pr-14">
+                  <h3 className="text-3xl font-bold">{project.title}</h3>
+                  <p className="text-lg">{project.short_desc}</p>
 
-                {/* Tech stack */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tech?.map((tech) => (
-                    <span
-                      key={tech}
-                      className="bg-muted px-4 py-2 text-sm font-semibold text-white rounded-[25px]"
+                  {/* Tech stack */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.tech?.map((tech) => (
+                      <span
+                        key={tech}
+                        className="bg-muted px-4 py-2 text-sm font-semibold text-white rounded-[25px]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* link to working page */}
+                  <div className="flex gap-4">
+                    {project.link_page && (
+                      <a
+                        href={project.link_page}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="brutal-btn font-fraunces font-black md:text-lg bg-primary text-primary-foreground px-5 py-2 flex items-center gap-2"
+                      >
+                        strona
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="brutal-btn font-fraunces font-black md:text-lg bg-background px-5 py-2 flex items-center gap-2 cursor-pointer"
                     >
-                      {tech}
-                    </span>
-                  ))}
+                      szczegóły
+                    </button>
+                  </div>
                 </div>
 
-                {/* link to working page */}
-                <div className="flex gap-4">
-                  {project.link_page && (
-                    <a
-                      href={project.link_page}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="brutal-btn font-fraunces font-black md:text-lg bg-primary text-primary-foreground px-5 py-2 flex items-center gap-2"
-                    >
-                      strona
-                    </a>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="brutal-btn font-fraunces font-black md:text-lg bg-background px-5 py-2 flex items-center gap-2 cursor-pointer"
-                  >
-                    szczegóły
-                  </button>
+                {/* Cover image */}
+                <div className="hidden md:block w-64 h-64 shrink-0 border border-transparent rounded-[20px] overflow-hidden">
+                  <img
+                    src={data.publicUrl}
+                    alt="Project preview"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-              </div>
-
-              {/* Cover image */}
-              <div className="hidden md:block w-64 h-64 shrink-0 border border-transparent rounded-[20px] overflow-hidden">
-                <img
-                  src={data.publicUrl}
-                  alt="Project preview"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </article>
+              </article>
+            </ScrollReveal>
           );
         })}
       </div>

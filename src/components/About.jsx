@@ -10,10 +10,14 @@ export default function About() {
       <div className="flex w-full max-w-5xl">
         <div>
           <Number articleIndex={"1."} />
+
           <h1 className="text-4xl font-black">Kim jestem?</h1>
+
           <div className="mt-4 text-justify">
-            {about.map((par) => (
-              <p className="py-2">{par}</p>
+            {about.map((par, id) => (
+              <p key={id} className="py-2">
+                {par}
+              </p>
             ))}
           </div>
         </div>

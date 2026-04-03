@@ -208,4 +208,9 @@
     box-shadow: var(--brutal-shadow-hover);
     transform: translate(-2px, -2px); 
   }*/
+
+  .scroll-reveal-simple {
+    opacity: 1; /* elementy od początku widoczne */
+    transition: transform 0.4s ease-out; /* płynny powrót */
+  }
 }

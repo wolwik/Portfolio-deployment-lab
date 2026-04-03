@@ -14,10 +14,12 @@ export default function Stack() {
         <div className="flex flex-col md:flex-row justify-around gap-5 md:gap-24 mt-5">
           <article className="flex-1 my-6">
             <h2 className="text-2xl text-center mb-7">Frontend</h2>
+
             <StackData fieldParam="frontend" />
           </article>
           <article className="flex-1 my-6">
             <h2 className="text-2xl text-center mb-7">Fullstack</h2>
+
             <StackData fieldParam="fullstack" />
           </article>
         </div>
