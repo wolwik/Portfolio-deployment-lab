@@ -3,7 +3,7 @@ import "./noise.css";
 export default function NoiseOverlay() {
   return (
     <div
-      className="noise fixed inset-0 z-9999 pointer-events-none opacity-0"
+      className="noise fixed inset-0 z-9999 pointer-events-none opacity-7"
       aria-hidden="true"
     />
   );
