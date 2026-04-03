@@ -263,7 +263,7 @@ export default function Projects() {
                     rel="noreferrer"
                     className="brutal-btn font-fraunces font-black md:text-lg bg-pink-400 text-black px-5 py-2 flex items-center gap-2"
                   >
-                    behance
+                    projekt
                   </a>
                 )}
                 {/*

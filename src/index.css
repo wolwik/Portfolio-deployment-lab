@@ -28,7 +28,7 @@
     --muted-foreground: oklch(96% 0 0); /* tekst dla wyciszonych elementów */
 
     /* Neobrutalist custom properties */
-    --border: 0 0% 0%; /* kolor borderów */
+    --border: oklch(0% 0 0); /* kolor borderów */
     --brutal-border: 4px; /* grubość borderów w neobrutalistycznym stylu */
     --brutal-shadow: 6px 6px 0px 0px hsl(0 0% 0%); /* offset shadow standard */
     --brutal-shadow-hover: 8px 8px 0px 0px hsl(0 0% 0%); /* shadow przy hover */
@@ -42,13 +42,13 @@
   /* Dark mode: nadpisanie zmiennych w trybie .dark */
   .dark {
     --background: oklch(5% 0 0);
-    --foreground: oklch(100% 0 0);
+    --foreground: oklch(97.001% 0.04168 92.208);
     --card: oklch(8% 0 0);
-    --card-foreground: oklch(100% 0 0);
-
-    --brutal-shadow: 6px 6px 0px 0px hsl(45 89% 53%);
-    --brutal-shadow-hover: 8px 8px 0px 0px hsl(45 89% 53%);
-    --brutal-shadow-active: 2px 2px 0px 0px hsl(45 89% 53%);
+    --card-foreground: oklch(97.001% 0.04168 92.208);
+    --border: oklch(97.001% 0.04168 92.208);
+    --brutal-shadow: 6px 6px 0px 0px oklch(97.001% 0.04168 92.208);
+    --brutal-shadow-hover: 8px 8px 0px 0px oklch(97.001% 0.04168 92.208);
+    --brutal-shadow-active: 2px 2px 0px 0px oklch(97.001% 0.04168 92.208);
 
     --sidebar-background: oklch(8% 0 0);
     --sidebar-foreground: oklch(100% 0 0);
@@ -175,7 +175,7 @@
   }
 
   .brutal-btn {
-    border: var(--brutal-border) solid hsl(var(--border));
+    border: var(--brutal-border) solid var(--border);
     border-radius: 25px;
     box-shadow: var(--brutal-shadow);
     transition: all 0.15s ease;
@@ -192,9 +192,15 @@
   }
 
   .brutal-card {
-    border: var(--brutal-border) solid hsl(var(--border));
+    border: var(--brutal-border) solid var(--border);
     box-shadow: var(--brutal-shadow);
     background-color: var(--card);
+  }
+
+  .brutal-card-light {
+    border: var(--brutal-border) solid var(--border);
+    box-shadow: 6px 6px 0px 0px oklch(97.001% 0.04168 92.208);
+    background-color: var(--foreground);
   }
 
   /*

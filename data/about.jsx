@@ -29,15 +29,15 @@ const about = [
     </a>
     . W tegorocznej 21. edycji zajmowałam się rozwojem strony internetowej,
     implementacją nowego designu oraz tworzeniem interfejsu użytkownika do
-    festiwalowej gry 'Seek'. Dzięki temu zyskałam doświadczenie w pracy z
+    festiwalowej gry "Seek". Dzięki temu zyskałam doświadczenie w pracy z
     zespołem programistów i z istniejącą infrastrukturą.
   </>,
 
   <>
-    Poza frontendem interesuję się także cyberbezpieczeństwem, zwłaszcza
-    aplikacji webowych, choć uczę się także zarządzania sieciami. W wolnym
-    czasie rozwijam własne projekty, piszę teksty z różnych gatunków literackich
-    i chodzę na długie spacery po Krakowie.
+    Poza frontendem interesuję się także cyberbezpieczeństwem oraz UX designem.
+    Choć brzmi to jak dwa inne światy, wiele podatności na stronach
+    internetowych wynika ze złego zaprojektowania doświadczeń użytkownika. W
+    wolnym czasie czytam, piszę i chodzę na długie spacery.
   </>,
 ];
 

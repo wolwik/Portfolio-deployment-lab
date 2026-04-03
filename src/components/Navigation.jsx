@@ -126,7 +126,7 @@ export default function Navigation() {
               onClick={() => scrollToSection("#contact")}
               className="brutal-btn bg-primary text-primary-foreground px-4 py-2 font-fraunces text-lg font-bold mt-2"
             >
-              Hire Me
+              Kontakt
             </button>
           </div>
         </div>

@@ -19,11 +19,13 @@ export default function Hero() {
           <span className="inline-block brutal-border bg-primary text-primary-foreground px-4 py-2 font-fraunces text-lg font-bold  rounded-[25px]">
             Frontend Developer
           </span>
+          {/*
           <p className="md:text-lg text-right max-w-[450px]">
             Projektuję interfejsy i zamieniam je w działające aplikacje webowe.
             Łączę UX, frontend i podstawy pracy z backendem, aby budować
             kompletne rozwiązania.
           </p>
+          */}
           <div>
             <button onClick={() => scrollToSection("#about")}>
               <img

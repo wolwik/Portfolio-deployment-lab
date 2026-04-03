@@ -11,9 +11,11 @@ export default function About() {
         <div>
           <Number articleIndex={"1."} />
           <h1 className="text-4xl font-black">Kim jestem?</h1>
-          {about.map((par) => (
-            <p className="py-2">{par}</p>
-          ))}
+          <div className="mt-4 text-justify">
+            {about.map((par) => (
+              <p className="py-2">{par}</p>
+            ))}
+          </div>
         </div>
       </div>
     </section>
