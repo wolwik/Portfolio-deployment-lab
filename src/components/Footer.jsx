@@ -74,7 +74,7 @@ export default function Footer() {
       </section>
       <div className="bg-foreground text-background border-t-2 border-background ">
         <p className=" text-center py-4 px-8 text-xs md:text-sm opacity-80">
-          @2026 | build with passion and strong black coffee
+          © 2026 | build with passion and strong black coffee
         </p>
       </div>
     </>
