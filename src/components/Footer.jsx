@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="flex w-full max-w-3xl flex-col justify-between">
           {/* lewa strona */}
           <div className="flex flex-col items-start">
-            <p className="text-lg">Szukasz Frontend Developera?</p>
+            <p className="text-lg">Szukasz Fullstack Developera?</p>
             <p className="text-lg">
               A może masz pomysł na własną stronę internetową?
             </p>

@@ -17,7 +17,7 @@ export default function Hero() {
           {/* max-w-5xl w-full - pattern dla containerów w centrum strony, jeśli parent jest wiekszy niż1024px to element nie przekroczy tej szerokości, jeśli jest węższy to się dopasuje*/}
           <img src={logo} alt="Logo" className="w-140 h-auto" />
           <span className="inline-block brutal-border bg-primary text-primary-foreground px-4 py-2 font-fraunces text-lg font-bold  rounded-[25px]">
-            Frontend Developer
+            Junior Fullstack Developer
           </span>
           {/*
           <p className="md:text-lg text-right max-w-[450px]">
