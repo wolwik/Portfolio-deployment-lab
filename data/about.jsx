@@ -19,9 +19,10 @@ const about = [
   </>,
 
   <>
-    W czasie wakacji rozwijałam swoje umiejętności w Nokii, gdzie pracowałam nad
-    aplikacjami webowymi związanymi z monitoringiem CI/CD oraz zarządzaniem
-    sprzętem laboratoryjnym. Należę też do sekcji IT{" "}
+    W czasie wakacji rozwijałam swoje umiejętności w{" "}
+    <span className="font-black">Nokii</span>, gdzie pracowałam nad aplikacjami
+    webowymi związanymi z monitoringiem CI/CD oraz zarządzaniem sprzętem
+    laboratoryjnym. Należę też do sekcji IT{" "}
     <a
       href="https://sfi.pl/pl"
       className="font-black"
