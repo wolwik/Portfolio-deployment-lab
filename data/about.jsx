@@ -4,9 +4,7 @@ const about = [
   <>
     Cześć! Jestem Junior Fullstack Developerem i studiuję Elektroniczne
     Przetwarzanie Informacji na Uniwersytecie Jagiellońskim – kierunek łączący
-    informatykę z projektowaniem i programowaniem usług informacyjnych. Zawodowo
-    zajmuję się projektowaniem i wdrażaniem aplikacji webowych, zarówno od
-    strony interfejsu użytkownika jak i logiki biznesowej.
+    informatykę z projektowaniem i programowaniem usług informacyjnych. Zajmuję się tworzeniem aplikacji webowych – od projektu interfejsu aż do logiki biznesowej.
   </>,
 
   <>
@@ -15,7 +13,7 @@ const about = [
     pełną kontrolę nad designem oraz strukturą strony. Z czasem jednak coraz
     bardziej zaczęło mnie ciekawić, jak to wszystko działa "pod spodem", dlatego
     obecnie rozwijam się w kierunku technologii związanych z infrastrukturą i
-    DevOps oraz cyberbezpieczeństwa.
+    DevOps oraz cyberbezpieczeństwem.
   </>,
 
   <>
@@ -32,15 +30,14 @@ const about = [
       Studenckiego Festiwalu Informatycznego
       <img src={linkIcon} className="inline h-[1em] ml-1" />
     </a>
-    . W czasie ostatniej, 21. edycji zajmowałam się rozwojem strony
+    . Podczas 21. edycji zajmowałam się rozwojem strony
     internetowej, implementacją nowego designu oraz tworzeniem interfejsu
     użytkownika do festiwalowej gry "Seek".
   </>,
 
   <>
     Poza technologią interesuję się kinem i literaturą, które wymykają się
-    oczywistym interpretacjom. Lubię też pisać, biegać i chodzić na
-    trzydziestokilometrowe spacery po Krakowie.
+    oczywistym interpretacjom. Lubię też pisać, biegać i – ku rozpaczy moich sąsiadów – uczę się gry na gitarze elektrycznej.
   </>,
 ];
 
